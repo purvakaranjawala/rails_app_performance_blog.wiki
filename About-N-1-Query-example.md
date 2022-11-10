@@ -41,7 +41,8 @@ then result will be
     ↳ app/views/comments/_comment.html.erb:9                                     
     Rendered collection of comments/_comment.html.erb [3 times] (Duration: 24.5ms | Allocations: 6821)
     User Load (2.4ms)  SELECT "users".* FROM "users"
-                                        
+
+here you can see one query is fired for recipe and another 3 to gets its comments and users                                   
 and now fetch data for reducing N+1
 
     @recipe = Recipe.includes(comments: %i[user]).find(params[:id]) # For N+1 query
@@ -60,6 +61,6 @@ then result is
     User Load (2.0ms)  SELECT "users".* FROM "users" WHERE "users"."id" IN ($1, $2)  [["id", 2], ["id", 1]]
     ↳ app/controllers/recipes_controller.rb:60:in `set_recipe'
                                             
-                                        
+ which is reduced to 3 queries only                                    
                                         
                                         
