@@ -1,8 +1,9 @@
 **Caching in general means that storing the result of some code** so that we can quickly retrieve it later. This allows us to, for example, avoid hitting the database over and over to get data that rarely changes like HomePage will be same for everyone.
 Although the general concept is the same for all types of caching,
-Rails provide some different techniques of caching: page, action, fragment, model and HTTP caching. You can choose from it as demand of your project.
+Rails provide some different techniques of caching: **page, action, fragment, model and HTTP caching**.
+You can choose as per your project demands.
 
-Caching is disabled by default in the development environment, so you will need to turn it on by following command:-
+Caching is disabled by default in rails development environment, so you will need to turn it on by following command:-
 > $ rake dev:cache
 
 Running this command will creates **caching-dev.txt** file inside the tmp directory.
@@ -10,10 +11,12 @@ and you can see the code snippet added in your **development.rb** file
 
 ![Screenshot from 2022-11-14 12-09-46](https://user-images.githubusercontent.com/116082151/201592189-a569a10b-d901-4437-aa47-cd9114f42d52.png)
 
+To Off🔘 cache in development again run same above command to toggle it off.
+
 **Page Caching**:-
 
-The idea behind this technique is simple: the whole HTML page is saved to a file inside the public directory. On subsequent requests, this file is being sent directly to the user without the need to render the view and layout again.
-But a disadvantage of this technique is when its not a great choice to choose:
+Within this technique, The whole HTML page is saved to a file inside the public directory📁. On subsequent requests, this file is being sent directly to the user without the need to render the view and layout again.
+When this technique is not a great choice:
 1. If you have many pages that look different for different users.
 2. Also, When your website may be accessed by authorised users only. However, it shines for semi-static pages.
 
@@ -21,7 +24,7 @@ From Rails 4, page caching has been extracted to a separate gem i.e. **gem 'acti
 
 **Action Caching**:->
 
-Its works similar as page caching, however instead of immediately sending the page stored inside the public directory,here Rails stack gets hit. By doing this, it runs before actions that can, for example, handle authentication logic.
+Its works similar as page caching, however instead of immediately sending the page stored inside the public directory, here Rails stack gets hit. By doing this, it runs before actions that can, for example, handle authentication logic.
 gem for it is:-> **gem 'actionpack-action_caching'**
 
 **Fragment Caching**:-
@@ -52,7 +55,7 @@ The majority of load time gets used up in rendering views. you might have often 
 You can notice above how many times a partial is loaded for displaying list of recipes.
 Notice last line time 153ms where Views time is max.
 
-Add Caching to partial in index.html.erb
+**Add Caching to partial in index.html.erb**
 
 ![Screenshot from 2022-11-14 15-12-40](https://user-images.githubusercontent.com/116082151/201628033-ac24c12e-0dfe-4862-88a6-e5376bbb1e8c.png)
 
