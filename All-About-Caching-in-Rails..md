@@ -81,14 +81,14 @@ The last type is HTTP caching that relies on **HTTP_IF_NONE_MATCH** and **HTTP_I
 
 The client receives an `ETag` and sends it inside the **HTTP_IF_NONE_MATCH** header on subsequent requests. If the `ETag` sent by the client does not match the one generated on the server, it means the page has been modified and needs to be downloaded again. Otherwise, a 304 (“not modified”) status code is returned and a browser uses a cached copy of the page. To learn more, checkout references below
 
-![Screenshot from 2022-11-15 11-14-12](https://user-images.githubusercontent.com/116082151/201850699-011752c8-7e81-44e9-8253-e77b4b39a31f.png)
-
 There are two methods that can be used to implement HTTP caching: `stale?` and `fresh_when`. Suppose we want to cache a show page
  
 ![Screenshot from 2022-11-15 12-28-25](https://user-images.githubusercontent.com/116082151/201851244-44ba4b7f-bab6-49ad-b39d-8424378a7670.png)
 ![Screenshot from 2022-11-15 12-29-30](https://user-images.githubusercontent.com/116082151/201851546-0eb31732-b090-4d47-b795-92fe644e1090.png)
 
+See Response in terminal:--
 
+![Screenshot from 2022-11-15 11-14-12](https://user-images.githubusercontent.com/116082151/201850699-011752c8-7e81-44e9-8253-e77b4b39a31f.png)
 
 
 
