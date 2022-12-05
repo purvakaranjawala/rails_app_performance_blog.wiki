@@ -92,6 +92,14 @@ See Response in terminal:--
 ![Screenshot from 2022-11-15 11-14-12](https://user-images.githubusercontent.com/116082151/201850699-011752c8-7e81-44e9-8253-e77b4b39a31f.png)
 
 
+**Performance Impact:-> **
+Be careful while using cache, because it may decrease your application performance if not used intelligently.
+Net cache impact = (benefit from hit x hit rate) – (cost of miss x miss rate)
+Cost of a `cache miss`(A cache miss is an event in which a system or application makes a request to retrieve data from a cache, but that specific data is not currently in cache memory) penalty is always the number of times of `cache-hit`(A "cache hit" occurs when a file is requested from a cache and the cache is able to fulfill that request) time,
+So more frequent cache miss may reduce the application performance significantly instead of improving it.
+**Points to Remember: **
+1. Cache fragment with a low hit rate that is also quick to render on a miss might be better off not being cached at all. The costs of all of the misses outweigh the benefits of a hit.
+2. A template that is extremely slow to render might still benefit on net even if only 10% of cache requests are successful. For reference I recommend  [The performance impact of 'Russian doll'](http://signalvnoise.com/posts/3690-the-performance-impact-of-russian-doll-caching) caching post by Noah Lorang - data analyst for Basecamp
 
 
 References:
