@@ -25,7 +25,8 @@ From Rails 4, page caching has been extracted to a separate gem i.e. **gem 'acti
 **Action Caching**:->
 
 Its works similar as page caching, however instead of immediately sending the page stored inside the public directory, here Rails stack gets hit. By doing this, it runs before actions that can, for example, handle authentication logic.
-gem for it is:-> **gem 'actionpack-action_caching'**
+gem for it is:-> 
+**gem 'actionpack-action_caching'**
 
 **Fragment Caching**:-
 
