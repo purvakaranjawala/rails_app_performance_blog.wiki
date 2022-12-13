@@ -18,7 +18,8 @@ To Off🔘 cache in development again run same above command to toggle it off.
 Within this technique, The whole HTML page is saved to a file inside the public directory📁. On subsequent requests, this file is being sent directly to the user without the need to render the view and layout again.
 When this technique is not a great choice:
 1. If you have many pages that look different for different users.
-2. Also, When your website may be accessed by authorised users only. However, it shines for semi-static pages.
+2. Also, When your website may be accessed by authorised users only.
+However, it is better choice for semi-static pages.
 
 From Rails 4, page caching has been extracted to a separate gem i.e. **gem 'actionpack-page_caching'**
 
