@@ -15,7 +15,7 @@ In some cases, an in-memory calculation is preferable over querying. Suppose we 
  User Exists? (0.5ms)  SELECT 1 AS one FROM "users" WHERE "users"."name" = $1 LIMIT $2  [["name", "User2"], ["LIMIT", 1]]
 =========
 
-The above query required N queries to get the result. Instead of this, we can write a single query to find the users in the given countries and do the other calculation in memory:
+The above query required N queries to get the result. Instead of this, we can write a single query to find the users and do the other calculation in memory:
 
   irb(main):026:0> existing_name = User.pluck(:name)
         User Pluck (0.7ms)  SELECT "users"."name" FROM "users"
