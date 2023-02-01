@@ -31,7 +31,7 @@ gem for it is:->
 
 **Fragment Caching**:-
 
-Fragment Caching allows a fragment(or parts) of view logic to be wrapped in a cache block and served out of the cache store when the next request comes in.
+Fragment Caching allows a fragment(or parts) of view logic to be wrapped in a cache block and served out of the cache store when the next request comes in. This is the default caching rails uses.
 
 without applying cache
 
