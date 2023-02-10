@@ -21,13 +21,13 @@ When this technique is not a great choice:
 2. Also, When your website may be accessed by authorised users only.
 However, it is better choice for semi-static pages.
 
-From Rails 4, page caching has been extracted to a separate gem i.e. **gem 'actionpack-page_caching'**
+From Rails 4, page caching has been extracted to a separate gem i.e. `gem 'actionpack-page_caching'`
 
 **Action Caching**:->
 
-Its works similar as page caching, however instead of immediately sending the page stored inside the public directory, here Rails stack gets hit. By doing this, it runs before actions that can, for example, handle authentication logic.
-gem for it is:-> 
-**gem 'actionpack-action_caching'**
+In rails, filters are majorly used for performing some actions prior or later to all actions. Page caching cannot be used if rails uses filters. That is where action caching comes in. 
+Its works similar as page caching, however instead of immediately sending the page stored inside the public directory, here Rails stack gets hit. By doing this, it runs before actions that can, for example, handle authentication logic. Gem is:-> 
+`gem 'actionpack-action_caching'`
 
 **Fragment Caching**:-
 
